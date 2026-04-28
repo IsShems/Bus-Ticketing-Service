@@ -40,5 +40,6 @@ Run the application:
 ```bash
 mvn spring-boot:run
 ```
+## APi access
 
-Application API can be accessed with swagger from url http://localhost:8081/swagger-ui/index.html
+The API can be accessed via Swagger UI at: http://localhost:8081/swagger-ui/index.html
