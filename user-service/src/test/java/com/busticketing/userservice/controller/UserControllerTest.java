@@ -1,0 +1,144 @@
+package com.busticketing.userservice.controller;
+
+import com.busticketing.userservice.dto.CreateUserRequest;
+import com.busticketing.userservice.dto.UpdateUserRequest;
+import com.busticketing.userservice.dto.UserResponse;
+import com.busticketing.userservice.exception.GlobalExceptionHandler;
+import com.busticketing.userservice.exception.UserNotFoundException;
+import com.busticketing.userservice.service.UserService;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.List;
+import java.util.UUID;
+
+import static org.mockito.ArgumentMatchers.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@WebMvcTest(UserController.class)
+@Import(GlobalExceptionHandler.class)
+class UserControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockitoBean
+    private UserService userService;
+
+    private final ObjectMapper objectMapper = new ObjectMapper();
+
+    @Test
+    void should_return_created_user_when_create_user_request_is_valid() throws Exception {
+        UUID id = UUID.randomUUID();
+
+        CreateUserRequest request = new CreateUserRequest();
+        request.setFirstName("Created");
+        request.setLastName("User");
+        request.setEmail("created@user.com");
+        request.setPassword("password123");
+
+        UserResponse response = UserResponse.builder()
+                .id(id)
+                .firstName("Created")
+                .lastName("User")
+                .email("created@user.com")
+                .build();
+
+        Mockito.when(userService.createUser(any(CreateUserRequest.class))).thenReturn(response);
+
+        mockMvc.perform(post("/users")
+                        .contentType("application/json")
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(id.toString()))
+                .andExpect(jsonPath("$.email").value("created@user.com"));
+    }
+
+    @Test
+    void should_return_user_when_user_exists() throws Exception {
+        UUID id = UUID.randomUUID();
+
+        UserResponse response = UserResponse.builder()
+                .id(id)
+                .firstName("User")
+                .lastName("Exists")
+                .email("user@exists.com")
+                .build();
+
+        Mockito.when(userService.getUser(id)).thenReturn(response);
+
+        mockMvc.perform(get("/users/{id}", id))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(id.toString()));
+    }
+
+    @Test
+    void should_return_all_users() throws Exception {
+        UserResponse user = UserResponse.builder()
+                .id(UUID.randomUUID())
+                .firstName("All")
+                .lastName("Users")
+                .email("all@users.com")
+                .build();
+
+        Mockito.when(userService.getAllUsers()).thenReturn(List.of(user));
+
+        mockMvc.perform(get("/users"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].email").value("all@users.com"));
+    }
+
+    @Test
+    void should_return_updated_user_when_update_request_is_valid() throws Exception {
+        UUID id = UUID.randomUUID();
+
+        UpdateUserRequest request = new UpdateUserRequest();
+        request.setFirstName("Updated");
+        request.setLastName("User");
+        request.setEmail("updated@user.com");
+
+        UserResponse response = UserResponse.builder()
+                .id(id)
+                .firstName("Updated")
+                .lastName("User")
+                .email("updated@user.com")
+                .build();
+
+        Mockito.when(userService.updateUser(eq(id), any(UpdateUserRequest.class))).thenReturn(response);
+
+        mockMvc.perform(put("/users/{id}", id)
+                        .contentType("application/json")
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("updated@user.com"));
+    }
+
+    @Test
+    void should_delete_user_when_user_exists() throws Exception {
+        UUID id = UUID.randomUUID();
+
+        mockMvc.perform(delete("/users/{id}", id))
+                .andExpect(status().isNoContent());
+
+        Mockito.verify(userService).deleteUser(id);
+    }
+
+    @Test
+    void should_return_not_found_when_user_does_not_exist() throws Exception {
+        UUID id = UUID.randomUUID();
+
+        Mockito.when(userService.getUser(id))
+                .thenThrow(new UserNotFoundException("User not found with id: " + id));
+
+        mockMvc.perform(get("/users/{id}", id))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404));
+    }
+}
