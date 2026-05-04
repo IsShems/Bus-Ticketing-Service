@@ -1,0 +1,133 @@
+### Routes Service — demo requests
+### Run step 1 first to populate {{token}}, {{routeId}}, {{tripId}} for subsequent requests.
+
+@baseUrl = http://localhost:8080
+@userServiceUrl = http://localhost:8081
+
+# ─── 1. Authenticate (user service) ──────────────────────────────────────────
+
+### 1a. Register a user (if not yet created)
+POST {{userServiceUrl}}/users
+Content-Type: application/json
+
+{
+  "firstName": "Demo",
+  "lastName": "User",
+  "email": "demo@example.com",
+  "password": "Password1!"
+}
+
+### 1b. Login — captures {{token}}
+POST {{userServiceUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "demo@example.com",
+  "password": "Password1!"
+}
+
+> {%
+  client.global.set("token", response.body.token);
+%}
+
+# ─── 2. Routes ────────────────────────────────────────────────────────────────
+
+### 2a. Create route Tallinn → Tartu via Paide — captures {{routeId}}
+POST {{baseUrl}}/routes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "active": true,
+  "stops": [
+    {"station": "Tallinn", "stopOrder": 0, "arrivalOffsetMinutes": 0},
+    {"station": "Paide",   "stopOrder": 1, "arrivalOffsetMinutes": 75},
+    {"station": "Tartu",   "stopOrder": 2, "arrivalOffsetMinutes": 135}
+  ]
+}
+
+> {%
+  client.global.set("routeId", response.body.id);
+%}
+
+### 2b. List all routes (public)
+GET {{baseUrl}}/routes
+
+### 2c. Get stops for the created route (public)
+GET {{baseUrl}}/routes/{{routeId}}/stops
+
+### 2d. Get stops for a non-existent route — expect 404
+GET {{baseUrl}}/routes/99999/stops
+
+# ─── 3. Trips ─────────────────────────────────────────────────────────────────
+
+### 3a. Create scheduled trip — captures {{tripId}}
+POST {{baseUrl}}/trips
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "routeId": {{routeId}},
+  "departureTime": "2030-06-01T09:00:00",
+  "busNumber": "BUS-101",
+  "driver": "Jaan Tamm"
+}
+
+> {%
+  client.global.set("tripId", response.body.id);
+%}
+
+### 3b. Search trips by station and date range (public)
+GET {{baseUrl}}/trips?fromStation=Tallinn&toStation=Tartu&fromDeparture=2030-06-01T00:00:00&toDeparture=2030-06-01T23:59:59
+
+### 3c. Search trips — no filters, returns all (public)
+GET {{baseUrl}}/trips
+
+### 3d. Update trip status to DELAYED
+PUT {{baseUrl}}/trips/{{tripId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "DELAYED",
+  "departureTime": "2030-06-01T09:30:00"
+}
+
+# ─── 4. Locations ─────────────────────────────────────────────────────────────
+
+### 4a. List all unique stations (public)
+GET {{baseUrl}}/locations
+
+# ─── 5. Deactivate ────────────────────────────────────────────────────────────
+
+### 5a. Deactivate route
+DELETE {{baseUrl}}/routes/{{routeId}}
+Authorization: Bearer {{token}}
+
+### 5b. Verify route is now inactive
+GET {{baseUrl}}/routes
+
+# ─── 6. Auth errors ───────────────────────────────────────────────────────────
+
+### 6a. Write request without token — expect 403
+POST {{baseUrl}}/trips
+Content-Type: application/json
+
+{
+  "routeId": 1,
+  "departureTime": "2030-06-01T10:00:00",
+  "busNumber": "BUS-X",
+  "driver": "No Auth"
+}
+
+### 6b. Write request with invalid token — expect 401
+POST {{baseUrl}}/trips
+Content-Type: application/json
+Authorization: Bearer this.is.not.a.valid.token
+
+{
+  "routeId": 1,
+  "departureTime": "2030-06-01T10:00:00",
+  "busNumber": "BUS-X",
+  "driver": "Bad Token"
+}
