@@ -5,6 +5,7 @@ import com.busticketing.userservice.dto.UpdateUserRequest;
 import com.busticketing.userservice.dto.UserResponse;
 import com.busticketing.userservice.exception.EmailAlreadyExistsException;
 import com.busticketing.userservice.exception.UserNotFoundException;
+import com.busticketing.userservice.filter.JwtAuthFilter;
 import com.busticketing.userservice.model.User;
 import com.busticketing.userservice.repository.UserRepository;
 import org.junit.jupiter.api.Test;
@@ -12,6 +13,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
