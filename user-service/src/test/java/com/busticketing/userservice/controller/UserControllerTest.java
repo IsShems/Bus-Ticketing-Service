@@ -1,10 +1,14 @@
 package com.busticketing.userservice.controller;
 
+import com.busticketing.userservice.dto.ChangePasswordRequest;
 import com.busticketing.userservice.dto.CreateUserRequest;
 import com.busticketing.userservice.dto.UpdateUserRequest;
 import com.busticketing.userservice.dto.UserResponse;
 import com.busticketing.userservice.exception.GlobalExceptionHandler;
+import com.busticketing.userservice.exception.InvalidPasswordException;
 import com.busticketing.userservice.exception.UserNotFoundException;
+import com.busticketing.userservice.service.CustomUserDetailsService;
+import com.busticketing.userservice.service.JwtService;
 import com.busticketing.userservice.service.UserService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -31,6 +35,12 @@ class UserControllerTest {
 
     @MockitoBean
     private UserService userService;
+
+    @MockitoBean
+    private JwtService jwtService;
+
+    @MockitoBean
+    private CustomUserDetailsService customUserDetailsService;
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
@@ -140,5 +150,40 @@ class UserControllerTest {
         mockMvc.perform(get("/users/{id}", id))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404));
+    }
+
+    @Test
+    void should_change_password_when_request_is_valid() throws Exception {
+        UUID id = UUID.randomUUID();
+
+        ChangePasswordRequest request = new ChangePasswordRequest();
+        request.setCurrentPassword("password123");
+        request.setNewPassword("newpassword123");
+
+        mockMvc.perform(put("/users/{id}/password", id)
+                        .contentType("application/json")
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isNoContent());
+
+        Mockito.verify(userService).changePassword(eq(id), any(ChangePasswordRequest.class));
+    }
+
+    @Test
+    void should_return_bad_request_when_current_password_is_invalid() throws Exception {
+        UUID id = UUID.randomUUID();
+
+        ChangePasswordRequest request = new ChangePasswordRequest();
+        request.setCurrentPassword("wrongpassword");
+        request.setNewPassword("newpassword123");
+
+        Mockito.doThrow(new InvalidPasswordException("Current password is incorrect"))
+                .when(userService)
+                .changePassword(eq(id), any(ChangePasswordRequest.class));
+
+        mockMvc.perform(put("/users/{id}/password", id)
+                        .contentType("application/json")
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
     }
 }

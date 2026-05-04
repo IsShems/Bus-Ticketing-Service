@@ -1,9 +1,11 @@
 package com.busticketing.userservice.service;
 
+import com.busticketing.userservice.dto.ChangePasswordRequest;
 import com.busticketing.userservice.dto.CreateUserRequest;
 import com.busticketing.userservice.dto.UpdateUserRequest;
 import com.busticketing.userservice.dto.UserResponse;
 import com.busticketing.userservice.exception.EmailAlreadyExistsException;
+import com.busticketing.userservice.exception.InvalidPasswordException;
 import com.busticketing.userservice.exception.UserNotFoundException;
 import com.busticketing.userservice.model.User;
 import com.busticketing.userservice.repository.UserRepository;
@@ -20,6 +22,18 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+
+    public void changePassword(UUID id, ChangePasswordRequest request) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException("User not found with id: " + id));
+
+        if (!passwordEncoder.matches(request.getCurrentPassword(), user.getPassword())) {
+            throw new InvalidPasswordException("Current password is incorrect");
+        }
+
+        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        userRepository.save(user);
+    }
 
     public UserResponse createUser(CreateUserRequest request) {
         if (userRepository.findByEmail(request.getEmail()).isPresent()) {
@@ -44,6 +58,11 @@ public class UserService {
                 .orElseThrow(() -> new UserNotFoundException("User not found with id: " + id));
 
         return mapToResponse(user);
+    }
+
+    public User getUserByEmail(String email) {
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new UserNotFoundException("User not found with email: " + email));
     }
 
     public List<UserResponse> getAllUsers() {

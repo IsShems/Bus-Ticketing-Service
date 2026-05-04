@@ -1,5 +1,6 @@
 package com.busticketing.userservice.controller;
 
+import com.busticketing.userservice.dto.ChangePasswordRequest;
 import com.busticketing.userservice.dto.CreateUserRequest;
 import com.busticketing.userservice.dto.UpdateUserRequest;
 import com.busticketing.userservice.dto.UserResponse;
@@ -53,5 +54,15 @@ public class UserController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteUser(@PathVariable UUID id) {
         userService.deleteUser(id);
+    }
+
+    @Operation(summary = "Change user password", description = "Changes password for an existing user")
+    @PutMapping("/{id}/password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void changePassword(
+            @PathVariable UUID id,
+            @Valid @RequestBody ChangePasswordRequest request
+    ) {
+        userService.changePassword(id, request);
     }
 }
