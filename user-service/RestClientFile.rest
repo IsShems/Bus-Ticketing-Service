@@ -1,0 +1,75 @@
+### Create new user
+POST http://localhost:8081/users
+Content-Type: application/json
+
+{
+  "firstName": "Created",
+  "lastName": "User",
+  "email": "created@user.com",
+  "password": "password123",
+  "phone": "5551234",
+  "address": "Tallinn"
+}
+
+### Paste created user's ID here
+@userId = faa75fa8-8184-4dcc-b81a-21321d78fb3c
+
+### Login user
+POST http://localhost:8081/auth/login
+Content-Type: application/json
+
+{
+  "email": "created@user.com",
+  "password": "password123"
+}
+
+### Add token here
+@token = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjcmVhdGVkQHVzZXIuY29tIiwiaWF0IjoxNzc3ODkwMjIwLCJleHAiOjE3Nzc4OTM4MjB9.qo0O58ZGnUNIwdGXcgG60bWc1JjlJ5W2rWFkO6ADI9U
+
+### Get all users
+GET http://localhost:8081/users
+Authorization: Bearer {{token}}
+
+### Get user by ID
+GET http://localhost:8081/users/{{userId}}
+Authorization: Bearer {{token}}
+
+### Update user
+PUT http://localhost:8081/users/{{userId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "firstName": "Updated",
+  "lastName": "User",
+  "email": "updated@user.com",
+  "phone": "9999999",
+  "address": "Tartu"
+}
+
+### Change user password
+PUT http://localhost:8081/users/{{userId}}/password
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "currentPassword": "password123",
+  "newPassword": "newpassword123"
+}
+
+### Delete user
+DELETE http://localhost:8081/users/{{userId}}
+Authorization: Bearer {{token}}
+
+### Error case: get missing user
+GET http://localhost:8081/users/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
+
+### Error case: invalid login
+POST http://localhost:8081/auth/login
+Content-Type: application/json
+
+{
+  "email": "marielle@user.com",
+  "password": "wrongpassword"
+}
