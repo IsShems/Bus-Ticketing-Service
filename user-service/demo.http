@@ -1,21 +1,24 @@
-### Create new user
-POST http://localhost:8081/users
+@baseUrl = http://localhost:8081
+
+### 1. Create user — captures {{userId}}
+POST {{baseUrl}}/users
 Content-Type: application/json
 
 {
   "firstName": "Created",
   "lastName": "User",
-  "email": "created@user.com",
+  "email": "created2@user.com",
   "password": "password123",
   "phone": "5551234",
   "address": "Tallinn"
 }
 
-### Paste created user's ID here
-@userId = faa75fa8-8184-4dcc-b81a-21321d78fb3c
+> {%
+  client.global.set("userId", response.body.id);
+%}
 
-### Login user
-POST http://localhost:8081/auth/login
+### 2. Login — captures {{token}}
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
@@ -23,19 +26,20 @@ Content-Type: application/json
   "password": "password123"
 }
 
-### Add token here
-@token = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjcmVhdGVkQHVzZXIuY29tIiwiaWF0IjoxNzc3ODkwMjIwLCJleHAiOjE3Nzc4OTM4MjB9.qo0O58ZGnUNIwdGXcgG60bWc1JjlJ5W2rWFkO6ADI9U
+> {%
+  client.global.set("token", response.body.token);
+%}
 
-### Get all users
-GET http://localhost:8081/users
+### 3. Get all users
+GET {{baseUrl}}/users
 Authorization: Bearer {{token}}
 
-### Get user by ID
-GET http://localhost:8081/users/{{userId}}
+### 4. Get user by ID
+GET {{baseUrl}}/users/{{userId}}
 Authorization: Bearer {{token}}
 
-### Update user
-PUT http://localhost:8081/users/{{userId}}
+### 5. Update user
+PUT {{baseUrl}}/users/{{userId}}
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
@@ -47,8 +51,8 @@ Authorization: Bearer {{token}}
   "address": "Tartu"
 }
 
-### Change user password
-PUT http://localhost:8081/users/{{userId}}/password
+### 6. Change password
+PUT {{baseUrl}}/users/{{userId}}/password
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
@@ -57,16 +61,16 @@ Authorization: Bearer {{token}}
   "newPassword": "newpassword123"
 }
 
-### Delete user
-DELETE http://localhost:8081/users/{{userId}}
+### 7. Delete user
+DELETE {{baseUrl}}/users/{{userId}}
 Authorization: Bearer {{token}}
 
-### Error case: get missing user
-GET http://localhost:8081/users/00000000-0000-0000-0000-000000000000
+### Error: get deleted user — expect 404
+GET {{baseUrl}}/users/{{userId}}
 Authorization: Bearer {{token}}
 
-### Error case: invalid login
-POST http://localhost:8081/auth/login
+### Error: invalid login — expect 401
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {

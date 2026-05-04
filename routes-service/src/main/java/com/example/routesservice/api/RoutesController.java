@@ -74,7 +74,7 @@ public class RoutesController {
     }
 
     @PostMapping("/trips")
-    @ResponseStatus(HttpStatus.CREATED)
+        @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Create scheduled trip", description = "Creates a new scheduled trip instance for a route")
     public TripResponse createTrip(@Valid @RequestBody CreateTripRequest request) {
         return routeService.createTrip(request);

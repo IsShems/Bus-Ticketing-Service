@@ -63,9 +63,27 @@ public class RouteService {
     }
 
     public List<TripResponse> getTrips(String fromStation, String toStation, LocalDateTime fromDeparture, LocalDateTime toDeparture) {
-        return tripRepository.searchTrips(fromStation, toStation, fromDeparture, toDeparture).stream()
+        return tripRepository.findAll().stream()
+                .filter(t -> fromDeparture == null || !t.getDepartureTime().isBefore(fromDeparture))
+                .filter(t -> toDeparture == null || !t.getDepartureTime().isAfter(toDeparture))
+                .filter(t -> fromStation == null || matchesFirstStop(t.getRoute(), fromStation))
+                .filter(t -> toStation == null || matchesLastStop(t.getRoute(), toStation))
                 .map(this::toTripResponse)
                 .toList();
+    }
+
+    private boolean matchesFirstStop(Route route, String station) {
+        return route.getStops().stream()
+                .min(Comparator.comparingInt(Stop::getStopOrder))
+                .map(s -> s.getStation().equalsIgnoreCase(station))
+                .orElse(false);
+    }
+
+    private boolean matchesLastStop(Route route, String station) {
+        return route.getStops().stream()
+                .max(Comparator.comparingInt(Stop::getStopOrder))
+                .map(s -> s.getStation().equalsIgnoreCase(station))
+                .orElse(false);
     }
 
     public TripResponse createTrip(CreateTripRequest request) {
