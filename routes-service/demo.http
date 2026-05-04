@@ -30,7 +30,7 @@ Content-Type: application/json
   client.global.set("token", response.body.token);
 %}
 
-# ─── 2. Routes ────────────────────────────────────────────────────────────────
+### ─── 2. Routes ────────────────────────────────────────────────────────────────
 
 ### 2a. Create route Tallinn → Tartu via Paide — captures {{routeId}}
 POST {{baseUrl}}/routes
