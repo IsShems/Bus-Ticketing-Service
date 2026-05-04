@@ -1,40 +1,34 @@
 # User Service
 
-User Service is a Spring Boot microservice for the bus ticketing system.  
-It manages user profile data and provides endpoints for creating, retrieving, and updating users.
+Spring Boot microservice for managing users in the bus ticketing system.  
+Handles user registration, authentication (JWT), and profile management.
 
-## Tech Stack
 
-- Java 21
-- Spring Boot
-- Spring Web
-- Spring Data JPA
-- PostgreSQL
-- Lombok
-- Maven
-- Docker
+## Checkpoint 1 Runbook
 
-## Running PostgreSQL with Docker
-
-Start PostgreSQL with this command:
+### 1) Start PostgreSQL with Docker Compose
 
 ```bash
 docker compose up -d
 ```
-## Run Project from Command Line
 
-Navigate to the project and build it:
+## 2) Run Service from Command Line
 
-```bash
-cd user-service
-mvn clean install
-```
-
-Run the application:
+Navigate to the project and run it:
 
 ```bash
-mvn spring-boot:run
+./gradlew bootRun
 ```
-## APi access
+
+## 3) APi access
 
 The API can be accessed via Swagger UI at: http://localhost:8081/swagger-ui/index.html
+
+## 4) Run all tests
+
+```bash
+./gradlew test
+```
+
+Includes:
+- controller tests (@WebMvcTest)

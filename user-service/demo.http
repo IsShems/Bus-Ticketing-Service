@@ -70,6 +70,6 @@ POST http://localhost:8081/auth/login
 Content-Type: application/json
 
 {
-  "email": "marielle@user.com",
+  "email": "created@user.com",
   "password": "wrongpassword"
 }
