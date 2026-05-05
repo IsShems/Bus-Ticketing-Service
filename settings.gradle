@@ -1,4 +1,4 @@
 rootProject.name = 'bus-ticketing-service'
-include('routesService')
+include('routes-service')
 include('ticket-management-service')
 include('user-service')

@@ -1,33 +1,102 @@
-### Create ticket
-POST http://localhost:8083/tickets
+### Ticket Management Service — demo requests
+### Run steps in order: auth → route → trip → ticket.
+
+@ticketUrl = http://localhost:8082
+@routesUrl = http://localhost:8080
+@userServiceUrl = http://localhost:8081
+
+
+### 1a. Register a user (if not yet created)
+POST {{userServiceUrl}}/users
 Content-Type: application/json
 
 {
-  "userId": "11111111-1111-1111-1111-111111111111",
-  "tripId": "22222222-2222-2222-2222-222222222222"
+  "firstName": "Demo",
+  "lastName": "User",
+  "email": "demo3@example.com",
+  "password": "Password1!"
 }
 
-###
+> {%
+  client.global.set("userId", response.body.id);
+%}
 
-### Get ticket by ID
-GET http://localhost:8083/tickets/33333333-3333-3333-3333-333333333333
+### 1b. Login — captures {{token}}
+POST {{userServiceUrl}}/auth/login
+Content-Type: application/json
 
-###
+{
+  "email": "demo@example.com",
+  "password": "Password1!"
+}
 
-### Get all tickets for user
-GET http://localhost:8083/tickets/user/11111111-1111-1111-1111-111111111111
+> {%
+  client.global.set("token", response.body.token);
+%}
 
-###
 
-### Update ticket status
-PUT http://localhost:8083/tickets/33333333-3333-3333-3333-333333333333
+### 2a. Create route Tallinn → Tartu via Paide — captures {{routeId}}
+POST {{routesUrl}}/routes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "active": true,
+  "stops": [
+    {"station": "Tallinn", "stopOrder": 0, "arrivalOffsetMinutes": 0},
+    {"station": "Paide",   "stopOrder": 1, "arrivalOffsetMinutes": 75},
+    {"station": "Tartu",   "stopOrder": 2, "arrivalOffsetMinutes": 135}
+  ]
+}
+
+> {%
+  client.global.set("routeId", response.body.id);
+%}
+
+
+### 3a. Create scheduled trip — captures {{tripId}}
+POST {{routesUrl}}/trips
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "routeId": {{routeId}},
+  "departureTime": "2030-06-01T09:00:00",
+  "busNumber": "BUS-101",
+  "driver": "Jaan Tamm"
+}
+
+> {%
+  client.global.set("tripId", response.body.id);
+%}
+
+
+### 4a. Create ticket — captures {{ticketId}}
+POST {{ticketUrl}}/tickets
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "tripId": "{{tripId}}"
+}
+
+> {%
+  client.global.set("ticketId", response.body.id);
+%}
+
+### 4b. Get ticket by ID
+GET {{ticketUrl}}/tickets/{{ticketId}}
+
+### 4c. Get all tickets for user
+GET {{ticketUrl}}/tickets/user/{{userId}}
+
+### 4d. Update ticket status to PAID
+PUT {{ticketUrl}}/tickets/{{ticketId}}
 Content-Type: application/json
 
 {
   "status": "PAID"
 }
 
-###
-
-### Cancel ticket
-DELETE http://localhost:8083/tickets/33333333-3333-3333-3333-333333333333
+### 4e. Cancel ticket
+DELETE {{ticketUrl}}/tickets/{{ticketId}}
