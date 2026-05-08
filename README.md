@@ -17,6 +17,7 @@ A microservices-based bus ticketing system currently with three services: **rout
 | user-service | 8081 | 5433 |
 | ticket-management-service | 8082 | 5434 |
 | frontend | 5174 | — |
+| rabbitmq | 5672 / 15672 | — |
 
 ## Environment variables
 
@@ -24,6 +25,26 @@ A microservices-based bus ticketing system currently with three services: **rout
 
 ```
 JWT_SECRET=your_secret_here
+```
+
+## RabbitMQ (async messaging)
+
+RabbitMQ is the message broker for async events between services (e.g. `TicketPaid`, `TicketUsed`). See [`rabbitmq/README.md`](rabbitmq/README.md) for full details on exchanges, routing keys, and Spring Boot integration.
+
+```bash
+cd rabbitmq
+docker compose up -d
+```
+
+| URL | Purpose |
+|---|---|
+| `localhost:5672` | AMQP connection (used by services) |
+| http://localhost:15672 | Management UI — login: `guest` / `guest` |
+
+To stop:
+
+```bash
+docker compose down
 ```
 
 ## Start databases
