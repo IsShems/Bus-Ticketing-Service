@@ -7,6 +7,7 @@ A microservices-based bus ticketing system currently with three services: **rout
 - Java 21
 - Docker & Docker Compose
 - Gradle (or use the included `./gradlew` wrapper)
+- Node.js 18+ and npm (for the frontend)
 
 ## Services
 
@@ -15,6 +16,7 @@ A microservices-based bus ticketing system currently with three services: **rout
 | routes-service | 8080 | 5432 |
 | user-service | 8081 | 5433 |
 | ticket-management-service | 8082 | 5434 |
+| frontend | 5174 | — |
 
 ## Environment variables
 
@@ -65,6 +67,16 @@ Swagger UI:
 - routes-service: http://localhost:8080/swagger-ui.html
 - user-service: http://localhost:8081/swagger-ui.html
 - ticket-management-service: http://localhost:8082/swagger-ui.html
+
+## Run frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Opens at http://localhost:5174. All backend services and their databases must be running first.
 
 ## Run tests
 

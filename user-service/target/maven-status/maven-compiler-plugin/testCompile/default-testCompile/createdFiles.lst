@@ -1,0 +1,5 @@
+com/busticketing/userservice/controller/AuthControllerTest.class
+com/busticketing/userservice/service/UserServiceTest.class
+com/busticketing/userservice/UserServiceApplicationTests.class
+com/busticketing/userservice/controller/UserControllerTest.class
+com/busticketing/userservice/service/JwtServiceTest.class

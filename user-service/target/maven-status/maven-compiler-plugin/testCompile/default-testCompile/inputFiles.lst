@@ -1,0 +1,5 @@
+/home/mattias-kimst/IdeaProjects/bus-ticketing-service/user-service/src/test/java/com/busticketing/userservice/UserServiceApplicationTests.java
+/home/mattias-kimst/IdeaProjects/bus-ticketing-service/user-service/src/test/java/com/busticketing/userservice/controller/AuthControllerTest.java
+/home/mattias-kimst/IdeaProjects/bus-ticketing-service/user-service/src/test/java/com/busticketing/userservice/controller/UserControllerTest.java
+/home/mattias-kimst/IdeaProjects/bus-ticketing-service/user-service/src/test/java/com/busticketing/userservice/service/JwtServiceTest.java
+/home/mattias-kimst/IdeaProjects/bus-ticketing-service/user-service/src/test/java/com/busticketing/userservice/service/UserServiceTest.java

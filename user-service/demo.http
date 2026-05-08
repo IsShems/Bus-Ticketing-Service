@@ -22,7 +22,7 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-  "email": "created@user.com",
+  "email": "created2@user.com",
   "password": "password123"
 }
 

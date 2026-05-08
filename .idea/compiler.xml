@@ -20,6 +20,9 @@
       <module name="bus-ticketing-service.routes-service" options="-parameters" />
       <module name="bus-ticketing-service.routes-service.main" options="-parameters" />
       <module name="bus-ticketing-service.routes-service.test" options="-parameters" />
+      <module name="bus-ticketing-service.ticket-management-service" options="-parameters" />
+      <module name="bus-ticketing-service.ticket-management-service.main" options="-parameters" />
+      <module name="bus-ticketing-service.ticket-management-service.test" options="-parameters" />
       <module name="bus-ticketing-service.user-service" options="-parameters" />
       <module name="bus-ticketing-service.user-service.main" options="-parameters" />
       <module name="bus-ticketing-service.user-service.test" options="-parameters" />
