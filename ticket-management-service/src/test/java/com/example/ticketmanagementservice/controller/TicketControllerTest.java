@@ -37,7 +37,12 @@ class TicketControllerTest {
     @Test
     void createTicketShouldReturnCreated() throws Exception {
         UUID userId = UUID.fromString("11111111-1111-1111-1111-111111111111");
+<<<<<<< HEAD
+        Long tripId = 222L;
+                UUID persistedTripId = UUID.nameUUIDFromBytes(String.valueOf(tripId).getBytes());
+=======
         UUID tripId = UUID.fromString("22222222-2222-2222-2222-222222222222");
+>>>>>>> origin/master
         UUID ticketId = UUID.fromString("33333333-3333-3333-3333-333333333333");
 
         when(routesServiceClient.tripExists(tripId)).thenReturn(true);
@@ -51,7 +56,11 @@ class TicketControllerTest {
         String requestBody = """
                 {
                   "userId": "11111111-1111-1111-1111-111111111111",
+<<<<<<< HEAD
+                  "tripId": 222
+=======
                   "tripId": "22222222-2222-2222-2222-222222222222"
+>>>>>>> origin/master
                 }
                 """;
 
@@ -61,12 +70,20 @@ class TicketControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.status").value("BOOKED"))
                 .andExpect(jsonPath("$.userId").value(userId.toString()))
+<<<<<<< HEAD
+                .andExpect(jsonPath("$.tripId").value(persistedTripId.toString()));
+=======
                 .andExpect(jsonPath("$.tripId").value(tripId.toString()));
+>>>>>>> origin/master
     }
 
     @Test
     void createTicketShouldReturnNotFoundWhenTripIsMissing() throws Exception {
+<<<<<<< HEAD
+        Long tripId = 444L;
+=======
         UUID tripId = UUID.fromString("44444444-4444-4444-4444-444444444444");
+>>>>>>> origin/master
 
         when(routesServiceClient.tripExists(tripId))
                 .thenThrow(new com.example.ticketmanagementservice.exception.ResourceNotFoundException("Trip not found: " + tripId));
@@ -74,7 +91,11 @@ class TicketControllerTest {
         String requestBody = """
                 {
                   "userId": "11111111-1111-1111-1111-111111111111",
+<<<<<<< HEAD
+                  "tripId": 444
+=======
                   "tripId": "44444444-4444-4444-4444-444444444444"
+>>>>>>> origin/master
                 }
                 """;
 

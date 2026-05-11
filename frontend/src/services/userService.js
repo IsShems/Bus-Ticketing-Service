@@ -1,4 +1,10 @@
+<<<<<<< HEAD
+import { USER_SERVICE_URL } from './apiBaseUrls.js'
+
+const USER_URL = USER_SERVICE_URL
+=======
 const USER_URL = 'http://localhost:8081'
+>>>>>>> origin/master
 
 export async function login(email, password) {
   const res = await fetch(`${USER_URL}/auth/login`, {

@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<<<<<<< HEAD
+<testsuite name="com.example.ticketmanagementservice.controller.TicketControllerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-05-11T07:00:09" hostname="codespaces-56dc09" time="0.307">
+  <properties/>
+  <testcase name="createTicketShouldReturnCreated()" classname="com.example.ticketmanagementservice.controller.TicketControllerTest" time="0.288"/>
+  <testcase name="createTicketShouldReturnNotFoundWhenTripIsMissing()" classname="com.example.ticketmanagementservice.controller.TicketControllerTest" time="0.016"/>
+  <system-out><![CDATA[07:00:06.870 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.ticketmanagementservice.controller.TicketControllerTest]: TicketControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+07:00:07.203 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.ticketmanagementservice.TicketManagementServiceApplication for test class com.example.ticketmanagementservice.controller.TicketControllerTest
+=======
 <testsuite name="com.example.ticketmanagementservice.controller.TicketControllerTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-05-03T04:16:19.114Z" hostname="LAPTOP-KGUBK6A0" time="2.235">
   <properties/>
   <testcase name="createTicketShouldReturnCreated()" classname="com.example.ticketmanagementservice.controller.TicketControllerTest" time="0.243"/>
   <testcase name="createTicketShouldReturnNotFoundWhenTripIsMissing()" classname="com.example.ticketmanagementservice.controller.TicketControllerTest" time="0.012"/>
   <system-out><![CDATA[08:16:19.247 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.ticketmanagementservice.controller.TicketControllerTest]: TicketControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
 08:16:19.408 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.ticketmanagementservice.TicketManagementServiceApplication for test class com.example.ticketmanagementservice.controller.TicketControllerTest
+>>>>>>> origin/master
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -15,6 +24,22 @@
 
  :: Spring Boot ::                (v3.3.5)
 
+<<<<<<< HEAD
+2026-05-11T07:00:07.634Z  INFO 220695 --- [ticket-management-service] [    Test worker] c.e.t.controller.TicketControllerTest    : Starting TicketControllerTest using Java 21.0.3 with PID 220695 (started by codespace in /workspaces/Bus-Ticketing-Service/ticket-management-service)
+2026-05-11T07:00:07.635Z  INFO 220695 --- [ticket-management-service] [    Test worker] c.e.t.controller.TicketControllerTest    : No active profile set, falling back to 1 default profile: "default"
+2026-05-11T07:00:09.519Z  INFO 220695 --- [ticket-management-service] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-05-11T07:00:09.520Z  INFO 220695 --- [ticket-management-service] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-05-11T07:00:09.522Z  INFO 220695 --- [ticket-management-service] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-05-11T07:00:09.549Z  INFO 220695 --- [ticket-management-service] [    Test worker] c.e.t.controller.TicketControllerTest    : Started TicketControllerTest in 2.241 seconds (process running for 3.622)
+2026-05-11T07:00:09.757Z  INFO 220695 --- [ticket-management-service] [    Test worker] c.e.t.service.TicketService              : Creating ticket for userId=11111111-1111-1111-1111-111111111111 and tripId=222
+2026-05-11T07:00:09.854Z  INFO 220695 --- [ticket-management-service] [    Test worker] c.e.t.service.TicketService              : Creating ticket for userId=11111111-1111-1111-1111-111111111111 and tripId=444
+]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (/home/codespace/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.14.19/154da3a65b4f4a909d3e5bdec55d1b2b4cbb6ce1/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+=======
 2026-05-03T08:16:19.761+04:00  INFO 5948 --- [ticket-management-service] [    Test worker] c.e.t.controller.TicketControllerTest    : Starting TicketControllerTest using Java 25.0.2 with PID 5948 (started by shems in C:\Users\shems\Downloads\bus-ticketing-service-feature-route-service\ticket-management-service)
 2026-05-03T08:16:19.766+04:00  INFO 5948 --- [ticket-management-service] [    Test worker] c.e.t.controller.TicketControllerTest    : No active profile set, falling back to 1 default profile: "default"
 2026-05-03T08:16:21.058+04:00  INFO 5948 --- [ticket-management-service] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
@@ -23,4 +48,5 @@
 2026-05-03T08:16:21.084+04:00  INFO 5948 --- [ticket-management-service] [    Test worker] c.e.t.controller.TicketControllerTest    : Started TicketControllerTest in 1.614 seconds (process running for 2.648)
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
+>>>>>>> origin/master
 </testsuite>

@@ -21,10 +21,10 @@ public class Ticket {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false)
+    @Column(name = "user_id", nullable = false, columnDefinition = "UUID")
     private UUID userId;
 
-    @Column(nullable = false)
+    @Column(name = "trip_id", nullable = false, columnDefinition = "UUID")
     private UUID tripId;
 
     @Column
