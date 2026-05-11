@@ -1,4 +1,6 @@
-const TICKET_URL = 'http://localhost:8082'
+import { TICKET_SERVICE_URL } from './apiBaseUrls.js'
+
+const TICKET_URL = TICKET_SERVICE_URL
 
 export async function createTicket(userId, tripId) {
   const res = await fetch(`${TICKET_URL}/tickets`, {

@@ -37,7 +37,8 @@ class TicketControllerTest {
     @Test
     void createTicketShouldReturnCreated() throws Exception {
         UUID userId = UUID.fromString("11111111-1111-1111-1111-111111111111");
-        UUID tripId = UUID.fromString("22222222-2222-2222-2222-222222222222");
+        Long tripId = 222L;
+                UUID persistedTripId = UUID.nameUUIDFromBytes(String.valueOf(tripId).getBytes());
         UUID ticketId = UUID.fromString("33333333-3333-3333-3333-333333333333");
 
         when(routesServiceClient.tripExists(tripId)).thenReturn(true);
@@ -51,7 +52,7 @@ class TicketControllerTest {
         String requestBody = """
                 {
                   "userId": "11111111-1111-1111-1111-111111111111",
-                  "tripId": "22222222-2222-2222-2222-222222222222"
+                  "tripId": 222
                 }
                 """;
 
@@ -61,12 +62,12 @@ class TicketControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.status").value("BOOKED"))
                 .andExpect(jsonPath("$.userId").value(userId.toString()))
-                .andExpect(jsonPath("$.tripId").value(tripId.toString()));
+                .andExpect(jsonPath("$.tripId").value(persistedTripId.toString()));
     }
 
     @Test
     void createTicketShouldReturnNotFoundWhenTripIsMissing() throws Exception {
-        UUID tripId = UUID.fromString("44444444-4444-4444-4444-444444444444");
+        Long tripId = 444L;
 
         when(routesServiceClient.tripExists(tripId))
                 .thenThrow(new com.example.ticketmanagementservice.exception.ResourceNotFoundException("Trip not found: " + tripId));
@@ -74,7 +75,7 @@ class TicketControllerTest {
         String requestBody = """
                 {
                   "userId": "11111111-1111-1111-1111-111111111111",
-                  "tripId": "44444444-4444-4444-4444-444444444444"
+                  "tripId": 444
                 }
                 """;
 

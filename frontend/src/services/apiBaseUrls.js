@@ -1,0 +1,3 @@
+export const USER_SERVICE_URL = import.meta.env.VITE_USER_SERVICE_URL || 'https://bookish-umbrella-9g7x594vrggfp5pr-8081.app.github.dev'
+export const ROUTES_SERVICE_URL = import.meta.env.VITE_ROUTES_SERVICE_URL || 'https://bookish-umbrella-9g7x594vrggfp5pr-8080.app.github.dev'
+export const TICKET_SERVICE_URL = import.meta.env.VITE_TICKET_SERVICE_URL || 'https://bookish-umbrella-9g7x594vrggfp5pr-8082.app.github.dev'

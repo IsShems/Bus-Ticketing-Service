@@ -9,14 +9,18 @@ import com.example.ticketmanagementservice.dto.UpdateTicketRequest;
 import com.example.ticketmanagementservice.exception.ResourceNotFoundException;
 import com.example.ticketmanagementservice.repository.TicketRepository;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.LocalDateTime;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.UUID;
 
 @Service
 public class TicketService {
 
+    private static final Logger logger = LoggerFactory.getLogger(TicketService.class);
     private final TicketRepository ticketRepository;
     private final RoutesServiceClient routesServiceClient;
 
@@ -26,11 +30,14 @@ public class TicketService {
     }
 
     public TicketResponse createTicket(CreateTicketRequest request) {
+        logger.info("Creating ticket for userId={} and tripId={}", request.userId(), request.tripId());
         routesServiceClient.tripExists(request.tripId());
 
         Ticket ticket = new Ticket();
         ticket.setUserId(request.userId());
-        ticket.setTripId(request.tripId());
+        UUID tripId = UUID.nameUUIDFromBytes(String.valueOf(request.tripId()).getBytes(StandardCharsets.UTF_8));
+        logger.debug("Mapped tripId {} to persisted UUID {}", request.tripId(), tripId);
+        ticket.setTripId(tripId);
         ticket.setStatus(TicketStatus.BOOKED);
         ticket.setCreatedAt(LocalDateTime.now());
 

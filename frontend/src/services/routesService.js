@@ -1,4 +1,6 @@
-const ROUTES_URL = 'http://localhost:8080'
+import { ROUTES_SERVICE_URL } from './apiBaseUrls.js'
+
+const ROUTES_URL = ROUTES_SERVICE_URL
 
 export async function getLocations() {
   const res = await fetch(`${ROUTES_URL}/locations`)

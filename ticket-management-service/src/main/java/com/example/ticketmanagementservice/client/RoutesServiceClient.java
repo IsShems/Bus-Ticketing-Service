@@ -8,31 +8,37 @@ import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 import com.example.ticketmanagementservice.exception.ResourceNotFoundException;
 
-import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Component
 public class RoutesServiceClient {
 
+    private static final Logger logger = LoggerFactory.getLogger(RoutesServiceClient.class);
     private final RestTemplate restTemplate = new RestTemplate();
     private final String routesServiceUrl;
 
     public RoutesServiceClient(@Value("${routes.service.url}") String routesServiceUrl) {
         this.routesServiceUrl = routesServiceUrl;
+        logger.info("RoutesServiceClient configured with base URL: {}", this.routesServiceUrl);
     }
 
-    public boolean tripExists(UUID tripId) {
+    public boolean tripExists(Long tripId) {
+        String url = routesServiceUrl + "/trips/" + tripId;
+        logger.debug("Validating trip via GET {}", url);
+
         try {
-            ResponseEntity<String> response = restTemplate.getForEntity(
-                    routesServiceUrl + "/trips/" + tripId,
-                    String.class
-            );
+            ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
+            logger.debug("routes-service response for trip {}: status={}, body={}", tripId, response.getStatusCode(), response.getBody());
 
             if (!HttpStatus.OK.equals(response.getStatusCode())) {
+                logger.warn("Trip {} not found in routes-service, status={}", tripId, response.getStatusCode());
                 throw new ResourceNotFoundException("Trip not found: " + tripId);
             }
 
             return true;
         } catch (RestClientException exception) {
+            logger.error("Error calling routes-service for trip {} at {}", tripId, url, exception);
             throw new ResourceNotFoundException("Trip not found: " + tripId, exception);
         }
     }
