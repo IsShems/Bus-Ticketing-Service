@@ -1,0 +1,36 @@
+### Ticket Management Service — demo requests
+### Run steps in order: auth → route → trip → ticket.
+
+@ticketUrl = http://localhost:8082
+@userId = {{$uuid}}
+@tripId = {{$uuid}}
+
+### 4a. Create ticket — captures {{ticketId}}
+POST {{ticketUrl}}/tickets
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "tripId": "{{tripId}}"
+}
+
+> {%
+  client.global.set("ticketId", response.body.id);
+%}
+
+### 4b. Get ticket by ID
+GET {{ticketUrl}}/tickets/{{ticketId}}
+
+### 4c. Get all tickets for user
+GET {{ticketUrl}}/tickets/user/{{userId}}
+
+### 4d. Update ticket status to PAID
+PUT {{ticketUrl}}/tickets/{{ticketId}}
+Content-Type: application/json
+
+{
+  "status": "PAID"
+}
+
+### 4e. Cancel ticket
+DELETE {{ticketUrl}}/tickets/{{ticketId}}

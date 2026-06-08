@@ -1,0 +1,79 @@
+@baseUrl = http://localhost:8081
+
+### 1. Create user — captures {{userId}}
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "firstName": "Created",
+  "lastName": "User",
+  "email": "created@user.com",
+  "password": "password123",
+  "phone": "55555555555",
+  "address": "Tallinn"
+}
+
+> {%
+  client.global.set("userId", response.body.id);
+%}
+
+### 2. Login — captures {{token}}
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "created2@user.com",
+  "password": "password123"
+}
+
+> {%
+  client.global.set("token", response.body.token);
+%}
+
+### 3. Get all users
+GET {{baseUrl}}/users
+Authorization: Bearer {{token}}
+
+### 4. Get user by ID
+GET {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{token}}
+
+### 5. Update user
+PUT {{baseUrl}}/users/{{userId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "firstName": "Updated",
+  "lastName": "User",
+  "email": "updated@user.com",
+  "phone": "9999999",
+  "address": "Tartu"
+}
+
+### 6. Change password
+PUT {{baseUrl}}/users/{{userId}}/password
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "currentPassword": "password123",
+  "newPassword": "newpassword123"
+}
+
+### 7. Delete user
+DELETE {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{token}}
+
+### Error: get deleted user — expect 404
+GET {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{token}}
+
+### Error: invalid login — expect 401
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "created@user.com",
+  "password": "wrongpassword"
+}

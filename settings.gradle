@@ -1,0 +1,6 @@
+rootProject.name = 'bus-ticketing-service'
+include('routes-service')
+include('ticket-management-service')
+include('user-service')
+include('notification-service')
+include('api-gateway')

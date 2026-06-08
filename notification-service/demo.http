@@ -1,0 +1,32 @@
+@baseUrl = http://localhost:8083
+@userId = d730463b-4731-453a-8d9b-d9a627feb855
+@notificationId = a3391772-19c5-4e49-9405-c1bf1566584c
+
+### 1. Get all notifications for user
+GET {{baseUrl}}/notifications/user/{{userId}}
+
+### 2. Get notification by ID
+GET {{baseUrl}}/notifications/{{notificationId}}
+
+### 3. Mark notification as read
+PATCH {{baseUrl}}/notifications/{{notificationId}}/read
+
+### 4. Delete notification
+DELETE {{baseUrl}}/notifications/{{notificationId}}
+
+### Error: get deleted or non-existing notification — expect 404
+GET {{baseUrl}}/notifications/{{notificationId}}
+
+### NOTE:
+### Notification creation is asynchronous.
+### Other services publish events to RabbitMQ:
+### exchange: notification.exchange
+### queue: notification.queue
+### routing keys:
+### - payment.completed
+### - payment.failed
+### - ticket.paid
+### - ticket.cancelled
+### - user.created
+### - user.updated
+### - user.password-updated
